@@ -1,0 +1,6 @@
+# RUN-Jittor 依赖（测试环境）
+jittor>=1.3.11
+numpy
+opencv-python
+tqdm
+Pillow

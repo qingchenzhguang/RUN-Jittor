@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+snapshot/
+res/
+results/pred/
+logs/*/train.log
+*.pkl
+*.pth
+*.npz
+.DS_Store
