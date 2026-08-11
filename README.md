@@ -1,12 +1,19 @@
 # RUN-Jittor
 
+[![Jittor](https://img.shields.io/badge/Jittor-1.3.11-blue)](https://github.com/Jittor/jittor)
+![Python](https://img.shields.io/badge/Python-3.10-orange)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![arXiv](https://img.shields.io/badge/arXiv-2501.18783-b31b1b)](https://arxiv.org/abs/2501.18783)
+
 **RUN: Reversible Unfolding Network for Concealed Object Segmentation**（ICML 2025）的
 **Jittor 完整移植版**，与官方 PyTorch 实现（`RUN-main`）逐任务对齐。
 
 - 论文：https://arxiv.org/abs/2501.18783
 - 官方 PyTorch 仓库：https://github.com/ChunmingHe/RUN
-- 本仓库：完整 Jittor 实现（ResNet50 与 PVT V2-B4 两个骨干），含训练/测试/权重转换脚本、
-  与 PyTorch 的对齐日志与性能记录。
+- 本仓库（Jittor 实现）：https://github.com/qingchenzhguang/RUN-Jittor
+
+提供 ResNet50 与 PVT V2-B4 两个骨干的完整实现，含训练/测试/权重转换脚本、
+与 PyTorch 的对齐日志与性能记录。
 
 ---
 
@@ -41,8 +48,13 @@ TestDataset/
 └── {CHAMELEON,CAMO,COD10K,NC4K}/{Image,GT}/
 ```
 
-已知数据缺陷（来自源数据，未处理）：COD10K 官方划分中存在 7 对图像级重复
-（其中 5 对不同 ID 但字节相同、GT 不同），同时落在 train/test 两侧，影响可忽略。
+数据集官方来源：
+
+- COD10K：https://github.com/DengPingFan/COD10K
+- CAMO：https://sites.google.com/view/ltnghia/research/camo
+- NC4K：https://github.com/JingZhang617/COD-Rank-Localize-and-Segment（仓库内附下载链接）
+- CHAMELEON：随 [SINet](https://github.com/DengPingFan/SINet) / [MGL](https://github.com/shuowang-ai/MGL)
+  等仓库提供的测试集打包下载
 
 ## 3. 初始权重（w0）
 
@@ -128,3 +140,16 @@ python Test_single_gpu.py --backbone pvt \
 
 - 本仓库为 [ChunmingHe/RUN](https://github.com/ChunmingHe/RUN)（ICML 2025，MIT License）的
   Jittor 移植版，遵循原仓库 MIT 许可，详见 `LICENSE`。
+
+## 9. 引用（Citation）
+
+如果您使用了本仓库，请考虑引用原论文：
+
+```bibtex
+@inproceedings{he2025run,
+  title={RUN: Reversible Unfolding Network for Concealed Object Segmentation},
+  author={He, Chunming and Zhang, Rihan and Xiao, Fengyang and Fang, Chengyu and Tang, Longxiang and Zhang, Yulun and Kong, Linghe and Fan, Deng-Ping and Li, Kai and Farsiu, Sina},
+  booktitle={Proceedings of the 42nd International Conference on Machine Learning (ICML)},
+  year={2025}
+}
+```
